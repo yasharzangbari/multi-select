@@ -48,21 +48,29 @@
 .dropdown {
   position: absolute;
   top: $spacing-xl;
-  width: 100%;
+  width: calc(100% - $spacing-m * 2);
   background: $color-white;
   border-radius: $radius-m;
   max-height: 220px;
   overflow-y: auto;
-  padding: $spacing-m 0;
+  padding: $spacing-m;
   z-index: 10;
   border: $border-thin solid $color-secondary-light;
 
-  li {
-    padding: $spacing-l $spacing-l;
+  .option {
+   display: flex;
+   align-items: center;
+   gap: $spacing-s;
+   justify-content: space-between;
+    padding: $spacing-m;
     cursor: pointer;
+    .check {
+      color: $color-primary;
+    }
 
     &:hover {
       background: $color-primary-pale;
+      border-radius: $radius-s;
     }
   }
 }

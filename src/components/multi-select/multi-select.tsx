@@ -1,18 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./multi-select.module.scss";
 import type { Option } from "./types.ts";
-import { FaAngleDown } from "react-icons/fa";
+import { FaAngleDown, FaCheck } from "react-icons/fa";
 import classNames from "classnames";
 
 interface MultiSelectProps {
   options?: Option[];
   onChange: (value: string) => void;
+  onOptionsClick: (value: string) => void;
   placeholder?: string;
+  selectedOptions?: string[];
 }
 
 export function MultiSelect({
-  options,
   onChange,
+  onOptionsClick,
+  selectedOptions,
+  options,
   placeholder = "Select...",
 }: MultiSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -39,6 +43,12 @@ export function MultiSelect({
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
+      const isDuplicate = options?.some(
+        (option) => option.value.toLowerCase() === inputValue.toLowerCase()
+      );
+      if (isDuplicate) {
+        return;
+      }
       onChange(inputValue);
       setInputValue("");
       e.preventDefault();
@@ -70,7 +80,17 @@ export function MultiSelect({
           )}
 
           {filteredOptions?.map((option) => (
-            <li key={option.value}>{option.label}</li>
+            <li
+              className={styles.option}
+              key={option.value}
+              onClick={() => onOptionsClick(option.value)}
+            >
+              {option.label}
+
+              {selectedOptions?.some(
+                (selected) => selected === option.value
+              ) && <FaCheck className={styles.check} />}
+            </li>
           ))}
         </ul>
       )}
