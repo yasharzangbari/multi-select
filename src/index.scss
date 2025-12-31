@@ -1,0 +1,44 @@
+// Variables
+$font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+$primary-color: #646cff;
+$primary-hover: #535bf2;
+$bg-dark: #242424;
+$bg-light: #e7e7e7;
+$text-dark: rgba(255, 255, 255, 0.87);
+$text-light: #213547;
+$button-bg-dark: #1a1a1a;
+$button-bg-light: #f9f9f9;
+
+:root {
+  font-family: $font-family;
+  line-height: 1.5;
+  font-weight: 400;
+  background-color: $bg-light;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: $primary-color;
+  text-decoration: inherit;
+
+  &:hover {
+    color: $primary-hover;
+  }
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+
+
