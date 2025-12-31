@@ -1,22 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./multi-select.module.scss";
 import type { Option } from "./types.ts";
 import { FaAngleDown } from "react-icons/fa";
 import classNames from "classnames";
 
-type Props = {
+interface MultiSelectProps {
   options?: Option[];
-  value: Option[];
-  onChange: (value: Option[]) => void;
+  onChange: (value: string) => void;
   placeholder?: string;
-};
+}
 
 export function MultiSelect({
   options,
-  value,
   onChange,
   placeholder = "Select...",
-}: Props) {
+}: MultiSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -31,25 +29,24 @@ export function MultiSelect({
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const filteredOptions = options?.filter(
-    (option) =>
-      option.label.toLowerCase().includes(inputValue.toLowerCase()) &&
-      !value.some((v) => v.value === option.value)
-  );
-
-  const addOption = (option: Option) => {
-    onChange([...value, option]);
-    setInputValue("");
-  };
+  const filteredOptions = useMemo(() => {
+    return (
+      options?.filter((option) =>
+        option.label.toLowerCase().includes(inputValue?.toLowerCase() ?? "")
+      ) || options
+    );
+  }, [options, inputValue]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && inputValue.trim()) {
-      addOption({
-        label: inputValue.trim(),
-        value: inputValue.trim().toLowerCase(),
-      });
+    if (e.key === "Enter") {
+      onChange(inputValue);
+      setInputValue("");
       e.preventDefault();
     }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(e.target.value);
   };
 
   return (
@@ -58,7 +55,7 @@ export function MultiSelect({
         <input
           value={inputValue}
           placeholder={placeholder}
-          onChange={(e) => setInputValue(e.target.value)}
+          onChange={handleChange}
           onKeyDown={handleKeyDown}
         />
         <FaAngleDown
@@ -73,9 +70,7 @@ export function MultiSelect({
           )}
 
           {filteredOptions?.map((option) => (
-            <li key={option.value} onClick={() => addOption(option)}>
-              {option.label}
-            </li>
+            <li key={option.value}>{option.label}</li>
           ))}
         </ul>
       )}

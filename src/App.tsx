@@ -3,11 +3,15 @@ import { MultiSelect } from "./components";
 import type { Option } from "./components/multi-select/types.ts";
 
 function App() {
-  const [value, setValue] = useState<Option[]>([]);
+  const [options, setOptions] = useState<Option[]>([]);
+
   return (
-    <>
-      <MultiSelect value={value} onChange={setValue} />
-    </>
+    <div style={{ width: "320px" }}>
+      <MultiSelect
+        options={options}
+        onChange={(value) => setOptions([...options, { label: value, value }])}
+      />
+    </div>
   );
 }
 

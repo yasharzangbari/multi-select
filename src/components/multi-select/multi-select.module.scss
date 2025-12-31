@@ -1,29 +1,31 @@
+
+
 .wrapper {
-   position: relative;
-   width: 320px;
- }
- 
+  position: relative;
+  width: 100%;
+}
+
 .control {
-  background-color: #fff;
+  background-color: $color-white;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px;
-  border: 2px solid #bac3f5;
-  border-radius: 12px;
+  gap: $spacing-gap;
+  padding: $spacing-m;
+  border: $border-medium solid $color-primary;
+  border-radius: $radius-m;
   cursor: text;
 
   &:focus-within {
-    outline: 2px solid #d0d7ff;
+    outline: $border-medium solid $color-primary-light;
   }
 
   .arrow {
-   transition: transform 0.3s ease-in-out;
-   color: #a7a7a7;
+    transition: transform 0.3s ease-in-out;
+    color: $color-secondary;
   }
 
   .arrowUp {
-   transform: rotate(180deg);
+    transform: rotate(180deg);
   }
 
   input {
@@ -33,42 +35,35 @@
     outline: none;
   }
 }
- 
- .tag {
-   background: #eef1ff;
-   padding: 4px 8px;
-   border-radius: 8px;
-   display: flex;
-   align-items: center;
-   gap: 4px;
- 
-   button {
-     background: none;
-     border: none;
-     cursor: pointer;
-     font-size: 14px;
-   }
- }
- 
- .dropdown {
-   position: absolute;
-   top: 25px;
-   width: 100%;
-   background: white;
-   border-radius: 12px;
-   max-height: 220px;
-   overflow-y: auto;
-   padding: 6px 0;
-   z-index: 10;
-   border: 1px solid #e5e5e5;
- 
-   li {
-     padding: 10px 12px;
-     cursor: pointer;
- 
-     &:hover {
-       background: #f4f6ff;
-     }
-   }
- }
+
+.tag {
+  background: $color-primary-lighter;
+  padding: $spacing-s $spacing-m;
+  border-radius: $radius-s;
+  display: flex;
+  align-items: center;
+  gap: $spacing-s;
+}
+
+.dropdown {
+  position: absolute;
+  top: $spacing-xl;
+  width: 100%;
+  background: $color-white;
+  border-radius: $radius-m;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: $spacing-m 0;
+  z-index: 10;
+  border: $border-thin solid $color-secondary-light;
+
+  li {
+    padding: $spacing-l $spacing-l;
+    cursor: pointer;
+
+    &:hover {
+      background: $color-primary-pale;
+    }
+  }
+}
  
